@@ -272,16 +272,20 @@ The billing tests verify invoice creation, payment status, validation, and persi
 | Verify an appointment with a past date is rejected | Negative |
 | Verify double booking for the same doctor and time is prevented | Edge Case |
 
-## 8. Team Contributions
+## 8. ## Team Members & Contributions
 
-| Team Member | Responsibility | Feature Branch |
+| Team Member | Role | Contributions |
 |---|---|---|
-| Alaa | Team Leader, Test Lead, Scrum Master, Shared Framework, Doctors Automation and Integration | feature/doctors-automation |
-| Esraa | Patients Automation | feature/patients-automation |
-| Toqa | Admissions Automation | feature/admissions-automation |
-| Shaza | Billing Automation | feature/billing-automation |
-| Madeha | Appointments Automation | feature/appointments-automation |
+| Alaa | Team Leader, Test Lead & Scrum Master | Automation framework design and implementation, core test development, Doctors module automation, team coordination, code integration, final regression testing, GitHub repository management, and documentation. |
+| Esraa | Automation Tester | Patients module automation, covering positive, negative, and edge-case scenarios. |
+| Toqa | Automation Tester | Admissions module automation, covering patient admission, discharge, validation, and readmission scenarios. |
+| Shaza | Automation Tester | Billing module automation, covering invoice creation, payment, invalid inputs, and boundary-value scenarios. |
+| Madeha | Automation Tester | Appointments module automation, covering appointment booking, past-date validation, and double-booking prevention. |
 
+All team members contributed to the implementation of
+the HMS UI Automation Testing project using Selenium
+WebDriver, Java, TestNG, Maven, and the Page Object
+Model (POM) design pattern.
 The five module implementations were developed on separate feature branches and integrated into a centralized automation suite.
 
 ## 9. Installation and Setup
