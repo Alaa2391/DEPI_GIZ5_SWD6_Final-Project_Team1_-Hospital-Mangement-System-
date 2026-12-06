@@ -1,3 +1,4 @@
+
 package com.hms.pages.doctors;
 
 import com.hms.base.BasePage;
@@ -74,18 +75,30 @@ public class DoctorsPage extends BasePage {
 
     // ================= Directory Actions =================
 
+    private String doctorRowXPath(String email) {
+
+        return "//table[.//th[normalize-space()='Specialization']"
+                + " and .//th[normalize-space()='Email']]"
+                + "//tr[td[4][normalize-space()='" + email + "']]";
+    }
+
     private By doctorRowsByEmail(String email) {
 
-        return By.xpath("//table[.//th[normalize-space()='Specialization']"
-                + " and .//th[normalize-space()='Email']]"
-                + "//tr[td[4][normalize-space()='" + email + "']]");
+        return By.xpath(doctorRowXPath(email));
+    }
+
+    private By doctorCellByEmail(String email, int column) {
+
+        return By.xpath(doctorRowXPath(email)
+                + "/td[" + column + "]");
     }
 
     public void waitForDoctor(String email) {
 
         wait.until(
-                ExpectedConditions.presenceOfElementLocated(
-                        doctorRowsByEmail(email)));
+                ExpectedConditions.refreshed(
+                        ExpectedConditions.visibilityOfElementLocated(
+                                doctorRowsByEmail(email))));
     }
 
     public int countDoctorsByEmail(String email) {
@@ -96,34 +109,36 @@ public class DoctorsPage extends BasePage {
                 doctorRowsByEmail(email)).size();
     }
 
+    private String getDoctorCellText(String email, int column) {
+
+        By cell = doctorCellByEmail(email, column);
+
+        return wait.until(
+                ExpectedConditions.refreshed(driver -> {
+
+                    WebElement element = driver.findElement(cell);
+
+                    if (!element.isDisplayed()) {
+                        return null;
+                    }
+
+                    return element.getText();
+                }));
+    }
+
     public String getDoctorName(String email) {
 
-        waitForDoctor(email);
-
-        return driver.findElement(doctorRowsByEmail(email))
-                .findElements(By.tagName("td"))
-                .get(1)
-                .getText();
+        return getDoctorCellText(email, 2);
     }
 
     public String getDoctorSpecialization(String email) {
 
-        waitForDoctor(email);
-
-        return driver.findElement(doctorRowsByEmail(email))
-                .findElements(By.tagName("td"))
-                .get(2)
-                .getText();
+        return getDoctorCellText(email, 3);
     }
 
     public String getDoctorEmail(String email) {
 
-        waitForDoctor(email);
-
-        return driver.findElement(doctorRowsByEmail(email))
-                .findElements(By.tagName("td"))
-                .get(3)
-                .getText();
+        return getDoctorCellText(email, 4);
     }
 
     // ================= Validation Message =================
