@@ -1,4 +1,4 @@
-# Hospital Management System (HMS) — End-to-End QA & Software Testing Suite
+# Hospital Management System (HMS) — End-to-End QA & Software Testing Suite 
 
 ![Project Type](https://img.shields.io/badge/Project-DEPI%20Graduation%20Project-blue)
 ![Testing Types](https://img.shields.io/badge/Testing-Manual%20%7C%20API%20%7C%20UI%20Automation%20%7C%20Performance-green)
